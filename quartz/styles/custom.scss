@@ -1,5 +1,9 @@
 @use "./base.scss";
 
+:root {
+  --blog-mono: "JetBrains Mono", "IBM Plex Sans KR", monospace;
+}
+
 .page > #quartz-body {
   display: block;
   max-width: 48rem;
@@ -23,13 +27,21 @@
   }
 
   .article-title {
-    font-size: clamp(2rem, 5vw, 3.15rem);
-    line-height: 1.2;
-    letter-spacing: -0.035em;
+    font-family: var(--blog-mono);
+    font-size: clamp(1.85rem, 4.5vw, 2.75rem);
+    line-height: 1.25;
+    letter-spacing: -0.025em;
   }
 
   .center > article {
     line-height: 1.8;
+
+    a.internal:not(.tag-link) {
+      background: none;
+      padding: 0;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
   }
 }
 
@@ -60,6 +72,7 @@
   }
 
   .blog-brand {
+    font-family: var(--blog-mono);
     color: var(--dark);
     font-size: 1.15rem;
     font-weight: 700;
@@ -69,26 +82,38 @@
 
 .page-header details.toc {
   margin: 1.5rem 0;
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--lightgray);
-  border-radius: 0.5rem;
+  padding: 0.75rem 0;
+  border-block: 1px solid var(--lightgray);
 }
 
 body[data-slug="index"] .center {
   > article > ul {
-    margin-bottom: 2rem;
+    margin: 1.25rem 0 2.5rem;
     padding: 0;
     list-style: none;
 
     > li {
-      padding: 0.75rem 0;
-      border-bottom: 1px solid var(--lightgray);
+      margin-bottom: 1.15rem;
+    }
+
+    > li > ul {
+      padding: 0;
+      list-style: none;
+      font-size: 0.95rem;
     }
 
     a.internal {
-      padding: 0;
-      background: none;
+      font-family: var(--blog-mono);
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
     }
+  }
+
+  > hr {
+    border-color: var(--lightgray);
   }
 
   .recent-notes > h3 {
@@ -96,21 +121,20 @@ body[data-slug="index"] .center {
   }
 
   .recent-notes .recent-li {
-    margin: 0;
-    padding: 0.75rem 0;
-    border-bottom: 1px solid var(--lightgray);
+    margin: 0 0 1.35rem;
 
     .section {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      column-gap: 1rem;
+      display: block;
     }
 
-    h3,
-    .section > .meta {
+    h3 {
       margin: 0;
+    }
+
+    .recent-excerpt {
+      margin: 0.25rem 0 0;
+      font-size: 0.95rem;
+      line-height: 1.65;
     }
 
     h3 {

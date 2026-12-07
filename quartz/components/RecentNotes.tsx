@@ -7,12 +7,15 @@ import { Date, getDate } from "./Date"
 import { GlobalConfiguration } from "../cfg"
 import { i18n } from "../i18n"
 import { classNames } from "../util/lang"
+import { unescapeHTML } from "../util/escape"
 
 interface Options {
   title?: string
   limit: number
   linkToMore: SimpleSlug | false
   showTags: boolean
+  showDate: boolean
+  showDescriptions: boolean
   filter: (f: QuartzPluginData) => boolean
   sort: (f1: QuartzPluginData, f2: QuartzPluginData) => number
 }
@@ -21,6 +24,8 @@ const defaultOptions = (cfg: GlobalConfiguration): Options => ({
   limit: 3,
   linkToMore: false,
   showTags: true,
+  showDate: true,
+  showDescriptions: false,
   filter: () => true,
   sort: byDateAndAlphabetical(cfg),
 })
@@ -42,6 +47,8 @@ export default ((userOpts?: Partial<Options>) => {
           {pages.slice(0, opts.limit).map((page) => {
             const title = page.frontmatter?.title ?? i18n(cfg.locale).propertyDefaults.title
             const tags = page.frontmatter?.tags ?? []
+            const description = page.frontmatter?.description ?? unescapeHTML(page.description ?? "")
+            const excerpt = description.length > 145 ? description.slice(0, 145).trimEnd() + "…" : description
 
             return (
               <li class="recent-li">
@@ -53,11 +60,12 @@ export default ((userOpts?: Partial<Options>) => {
                       </a>
                     </h3>
                   </div>
-                  {page.dates && (
+                  {opts.showDate && page.dates && (
                     <p class="meta">
                       <Date date={getDate(cfg, page)!} locale={cfg.locale} />
                     </p>
                   )}
+                  {opts.showDescriptions && excerpt && <p class="recent-excerpt">{excerpt}</p>}
                   {opts.showTags && (
                     <ul class="tags">
                       {tags.map((tag) => (

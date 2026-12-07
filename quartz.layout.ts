@@ -18,7 +18,7 @@ export const defaultContentPageLayout: PageLayout = {
   beforeBody: [
     Component.ArticleTitle(),
     Component.ConditionalRender({
-      component: Component.ContentMeta(),
+      component: Component.ContentMeta({ showDate: false }),
       condition: (page) => articlesOnly(page.fileData.slug),
     }),
     Component.ConditionalRender({
@@ -42,6 +42,8 @@ sharedPageComponents.afterBody = [
       title: "최근 글",
       limit: 8,
       showTags: false,
+      showDate: false,
+      showDescriptions: true,
       filter: (page) => articlesOnly(page.slug),
     }),
     condition: (page) => page.fileData.slug === "index",

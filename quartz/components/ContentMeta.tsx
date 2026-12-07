@@ -7,6 +7,7 @@ import { JSX } from "preact"
 import style from "./styles/contentMeta.scss"
 
 interface ContentMetaOptions {
+  showDate: boolean
   /**
    * Whether to display reading time
    */
@@ -15,6 +16,7 @@ interface ContentMetaOptions {
 }
 
 const defaultOptions: ContentMetaOptions = {
+  showDate: true,
   showReadingTime: true,
   showComma: true,
 }
@@ -29,7 +31,7 @@ export default ((opts?: Partial<ContentMetaOptions>) => {
     if (text) {
       const segments: (string | JSX.Element)[] = []
 
-      if (fileData.dates) {
+      if (options.showDate && fileData.dates) {
         segments.push(<Date date={getDate(cfg, fileData)!} locale={cfg.locale} />)
       }
 
@@ -42,11 +44,11 @@ export default ((opts?: Partial<ContentMetaOptions>) => {
         segments.push(<span>{displayedTime}</span>)
       }
 
-      return (
+      return segments.length > 0 ? (
         <p show-comma={options.showComma} class={classNames(displayClass, "content-meta")}>
           {segments}
         </p>
-      )
+      ) : null
     } else {
       return null
     }

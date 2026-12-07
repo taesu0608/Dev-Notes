@@ -4,7 +4,6 @@ import { FullSlug, resolveRelative } from "../util/path"
 const destinations = [
   { slug: "index", label: "글" },
   { slug: "topics", label: "주제" },
-  { slug: "projects", label: "프로젝트" },
 ] as const
 
 export const BlogNav: QuartzComponent = ({ fileData, cfg }) => (
@@ -33,7 +32,9 @@ export const TopicIndex: QuartzComponent = ({ allFiles, fileData }) => {
   const standalone = []
 
   for (const page of allFiles) {
-    if (!page.slug || destinations.some(({ slug }) => slug === page.slug)) continue
+    if (!page.slug || page.slug === "projects" || destinations.some(({ slug }) => slug === page.slug)) {
+      continue
+    }
     const [folder, ...segments] = page.slug.split("/")
     if (segments.length > 0) {
       folders.set(folder, (folders.get(folder) ?? 0) + 1)

@@ -11,9 +11,11 @@ li.section-li {
 
   & > .section {
     display: grid;
-    grid-template-columns: fit-content(8em) 3fr 1fr;
+    grid-template-columns: minmax(0, 3fr) 1fr;
 
     @media all and ($mobile) {
+      grid-template-columns: minmax(0, 1fr);
+
       & > .tags {
         display: none;
       }
@@ -23,16 +25,12 @@ li.section-li {
       background-color: transparent;
     }
 
-    & .meta {
-      margin: 0 1em 0 0;
-      opacity: 0.6;
-    }
   }
 }
 
 // modifications in popover context
 .popover .section {
-  grid-template-columns: fit-content(8em) 1fr !important;
+  grid-template-columns: minmax(0, 1fr) !important;
 
   & > .tags {
     display: none;
