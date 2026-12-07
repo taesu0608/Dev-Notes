@@ -26,7 +26,7 @@
 | 2023  | JDK 21.0      | **LTS 버전**, **Virtual Threads 정식화**, String Templates, Pattern Matching                                 |
 # JDK 8.0
 ## 인터페이스의 default method와 static method가 추가됨
-- [[Interface]] 확인 요망
+- [[인터페이스 (Interface)]] 확인 요망
 ### Cf) 왜 default method를 추가했는가
 > 람다표현식은 추상메서드를 단 하나만 가지는 인터페이스를 기준으로 설계가 됨
 > 람다표현식이 추상메서드를 하나만 가지는 인터페이스가 조건인 이유는 익명클래스의 익명메서드를 간략히 표현하고자 하는 것이 람다 표현식의 목적이기에

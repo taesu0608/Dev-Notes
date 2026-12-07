@@ -24,6 +24,7 @@ const config: QuartzConfig = {
     locale: "ko-KR",
     baseUrl: "taesu0608.github.io/Dev-Notes",
     ignorePatterns: [
+      "**/[tT][oO][dD][oO]*",
       "private",
       "templates",
       ".obsidian",
@@ -86,7 +87,7 @@ const config: QuartzConfig = {
         enableInHtmlEmbed: false,
       }),
       Plugin.GitHubFlavoredMarkdown(),
-      Plugin.TableOfContents(),
+      Plugin.TableOfContents({ collapseByDefault: true }),
       Plugin.CrawlLinks({
         markdownLinkResolution: "shortest",
       }),

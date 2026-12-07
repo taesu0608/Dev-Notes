@@ -1,5 +1,5 @@
 ## 1.1. 정의
-### [[Token]] (토큰)
+### [[Uncategorized/zero/Token]] (토큰)
 
 - 의미 있는 **최소 단위의 문자열**
 	- ex) `"I like cats"` → 토큰들: `"I"`, `"like"`, `"cats"`

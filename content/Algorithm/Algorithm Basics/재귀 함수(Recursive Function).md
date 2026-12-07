@@ -8,14 +8,14 @@
 **필수적 요소를 잘 보여주는 흔한 예시**
 ```javascript
 function factorial(n) {  
-	  // Base case  
+	  // 1. Base case  
 	  if (n === 0 || n === 1) return 1; 
-	  // Recursive case  
+	  // 2. Recursive case  
 	  return n * factorial(n — 1);  
 }
 ```
 
-- 재귀 알고리즘을 위한 좋은 휴리스틱
+### Cf) 재귀 알고리즘을 위한 좋은 휴리스틱
 1. 더 작은 문제 정의 `f(n-1)`
 2. `f(n-1)`은 이미 해결된 문제라고 가정
 3. `f(n)` = `f(n-1)` + something

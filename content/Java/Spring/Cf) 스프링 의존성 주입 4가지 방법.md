@@ -4,7 +4,7 @@
 - `@Component`로 등록된 빈을 `@Autowired` 를 통해 주입한다.
 ## 1. 생성자 주입
 - 생성자를 통해서 의존 관계를 주입받는 방법
-	- 생성자 호출 시점에 **1번만 호출**
+	- 생성자 호출 시점에 1번만 호출
 	- **불변**과 **필수 의존 관계** 에 사용
 	- 생성자가 1개만 존재하는 경우 @Autowired를 생략해도 자동 주입
 	- NPE(NullPointerException) 방지
@@ -15,9 +15,10 @@ public class CoffeeService {
 	private final MemberRepository memberRepo;
 
 	@Autowired
-	public CoffeeServiceImpl(MemberRepository memberRepo){
-		this.memberRepository = memberRepository;
-	}
+    public CoffeeService(MemberRepository memberRepo) {
+        this.memberRepo = memberRepo;
+    }
+
 }
 ```
 ## 2. 수정자 주입
@@ -62,6 +63,6 @@ public class CoffeeService {
 	public void init(MemberRepository memberRepository, DiscountPolicy discountPolicy) {  
 	this.memberRepository = memberRepository;  
 	this.discountPolicy = discountPolicy;  
-}  
+	}  
 }
 ```

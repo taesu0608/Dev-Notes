@@ -6,24 +6,19 @@ Set 인터페이스의 주요 구현체
 - `LinkedHashSet`
 - `TreeSet`
 
----
-
-# 2. 특징
-## 2.1. Set의 특징
-1. **중복 요소 허용 X**
-2. **순서 보장 X**  
-   (구현체에 따라 다름)
-3. **빠른 탐색**
-
 패키지
-
 ```
 java.util.Set
 ```
 
----
+## 1.2. Set 특징
+1. 중복 요소 허용 X
+2. 순서 보장 X  
+	- (구현체에 따라 다름)
+3. 빠른 탐색
 
-# 3. Java Set 구현체
+---
+# 2. Java Set 구현체
 
 | 구현체 | 내부 구조 | 특징 | 시간복잡도 |
 |---|---|---|---|
@@ -32,58 +27,63 @@ java.util.Set
 | **TreeSet** | RedBlackTree | 자동 정렬 | O(log n) |
 
 ---
-# 4. HashSet
+# 3. HashSet
 
 *정의*: 해시 테이블(Hash Table)을 기반으로 구현된 Set으로, 중복된 원소를 허용하지 않으며 순서를 보장하지 않는 자료구조
-## 4.1. 특징
+## 3.1. 특징
 1. 중복 허용 X
     - 같은 데이터는 하나만 저장된다.
 2. 순서 보장 X
-    - 입력 순서나 정렬 순서를 유지하지 않는다.
+    - 입력 순서나 정렬 순서를 유지 X
     - 매 출력마다 순서가 동일하지 않음
 3. 빠른 탐색 성능
     - 평균 시간복잡도 **O(1)**
 4. Hash 기반 저장 방식
     - 데이터를 `hashCode()` 값 기반으로 버킷에 저장
 
-##### HashSet<Cusom객체> 사용 시 주의점
+##### HashSet<Custom객체> 사용 시 주의점
 직접 만든 객체를 Set에 저장할 경우 반드시 구현해야 하는 메서드
 - `hashCode()`
 - `equals()`
-### 4.1.1. HashMap 기반
+### 3.1.1. HashMap 기반
 
 ```
-key   → 실제 데이터
-value → dummy object
+key   → HashSet에 저장할 실제 데이터
+value → 모든 키가 공유하는 더미 객체(PRESENT)
 ```
 
-### 4.1.2. 초기 용량 (Initial Capacity)
-- 초기용량 = 예상 데이터 수 / **Load factor**
-- **Load factor**: 저장된 데이터 개수 / 해시 테이블 버킷 개수
+### 3.1.2. `hashCode()`와 `equals()`를 통한 중복 판단
+#### 새로운 객체 삽입시 중복 확인 과정
+1. `hashCode()` 로 저장 위치 탐색
+2. 같은 해시값을 가진 기존 객체가 있다면 `equals()`로 내용이 같은지 확인합니다.
+3. `equals()`가 `true` 중복으로 판단으로 추가 X
+### 3.1.2. 초기 용량 (Initial Capacity)
 
-|개념|의미|
-|---|---|
-|실제 load factor|현재 채워진 비율|
-|Java loadFactor 변수|resize 기준 비율|
-- Load factor가 크면 해시 충돌이 증가
-- Load factor가 작으면 resizing이 빈번해짐
-## 4.2. 시간 복잡도
+- **초기 용량**: 처음 확보할 해시 테이블의 버킷 개수
+    - 예상 데이터 수에 맞춰 설정하여 저장 중 불필요한 용량 확장과 데이터 재배치 비용을 줄이기 위해 사용
+    - 필요한 초기 용량 = 예상 데이터 수 / Load factor
+- **로드 팩터(Load Factor)**: 용량을 언제 확장할지 결정하는 기준 적재율
+    - Java `HashMap`의 기본값은 `0.75`
+    - 확장 기준 = `버킷 개수 × Load factor`
+    -  낮게 설정하면 충돌 가능성을 줄이는 대신 메모리를 더 사용
+    - 높게 설정하면 공간 활용도는 높아지지만 충돌이 늘어날 수 있음
 
-| 연산 | 시간복잡도 |
-|---|---|
-| add | O(1) |
-| contains | O(1) |
-| remove | O(1) |
+## 3.2. 시간 복잡도
+
+| 연산       | 시간복잡도 |
+| -------- | ----- |
+| add      | O(1)  |
+| contains | O(1)  |
+| remove   | O(1)  |
 ### Worst Case
 - O(n)
 	- 모든 데이터에서 해시 충돌 발생 시
 
 ---
-# 5. LinkedHashSet
-
+# 4. LinkedHashSet
 **정의**: HashSet의 특성은 유지하면서 삽입 순서를 보장하는 Set 구현체
 
-## 5.1. 특징
+## 4.1. 특징
 1. 중복 허용 X
     - Set이므로 같은 데이터는 하나만 저장
 2. 삽입 순서 유지
@@ -92,54 +92,57 @@ value → dummy object
     - 내부적으로 **HashMap + Linked List 구조** 사용
 4. 탐색 성능 유지
     - `HashSet`과 동일하게 평균 **O(1)**
-### 5.1.1. 단점
+### 4.1.1. 단점
 - Linked List 관리로 인한 **추가 메모리 오버헤드**
-### Cf) LinkedHashSet 구조
+## 4.2. LinkedHashSet의 내부 구조
+- 내부적으로 `**LinkedHashMap**`**을 사용하여 해시 테이블과 이중 연결 리스트를 결합**한 구조
+	- **해시 테이블**: 데이터 저장 및 중복 여부 확인
+	- **이중 연결 리스트**: 삽입 순서 유지
 
-``` java
-// LinkedHashSet 정의
-public class LinkedHashSet<E> extends HashSet<E> implements Set<E>, Cloneable, java.io.Serializable  {  
-		public LinkedHashSet() {  
-		super(16, .75f, true);  
-	}  
-}
-```
+이중 연결 리스트를 구성하는 실제 필드
+- **before**: 삽입 순서상 이전 엔트리의 참조
+- **after**: 삽입 순서상 다음 엔트리의 참조
+- **head**: 첫 번째 엔트리의 참조
+- **tail**: 마지막 엔트리의 참조
 
-```java
-public class HashSet<E> extends AbstractSet<E> implements Set<E>, Cloneable, java.io.Serializable {  
-	private transient HashMap<E,Object> map;  
-	private static final Object PRESENT = new Object();  
-	
-	...
-	/// LinkedList 전용 생성자
-	HashSet(int initialCapacity, float loadFactor, boolean dummy) {  map = new LinkedHashMap<>(initialCapacity, loadFactor);  
-}
-}
-```
-
-### 5.1.2. HashSet 내부 정의
-```java
-public class HashSet<E> extends AbstractSet<E> implements Set<E>, Cloneable, java.io.Serializable {  
-	private transient HashMap<E,Object> map;  
-	private static final Object PRESENT = new Object();  
-}
-```
-
-## 5.2. 사용 예
+## 4.3. 시간복잡도
+|연산|시간복잡도(평균)|
+|---|---|
+|add|O(1)|
+|contains|O(1)|
+|remove|O(1)|
+## 4.4. 사용 예
 - 장바구니
 - 최근 방문 목록
 - 입력 순서 유지 데이터
 
 ---
-# 6. TreeSet
+# 5. TreeSet
+**정의**: 트리 기반으로 구현된 Set, 중복된 원소를 허용하지 않으며 원소를 정렬된 순서로 유지하는 자료구조
+## 5.1. 특징
+1. 중복 허용 X
+    - 비교 결과가 `0`인 원소를 중복으로 판단
+2. 정렬 순서 유지
+    - 기본적으로 원소의 자연 순서를 따름
+    - 숫자는 오름차순, 문자열은 사전식 순서
+    - `Comparator`를 지정하여 정렬 기준 변경 가능
+3. Tree 기반 구조
+    - [[Red-Black Tree]] 기반
+4. 안정적인 탐색 성능
+    - 추가·탐색·삭제의 시간복잡도 **O(log n)** 보장
 
-**정의**: [[HashSet]]의 특성을 유지하면서 **삽입 순서를 보장하는 Set 구현체**
-## 6.1. 특징
-- [[Red-Black Tree]] 기반
-1. **자동 정렬 유지**
-2. CRD 연산에서 **O(log n)** 보장
+### 5.1.1. 단점
+- `HashSet`보다 추가·탐색·삭제의 시간복잡도가 높음
+- 정렬 기준에 따라 원소를 비교할 수 있어야 함
+- 삽입 순서는 유지하지 않음
 
-## 6.2. 시간 복잡도
+### 5.1.2. 비교를 통한 저장 위치 및 중복 판단
+1. 지정된 [[Comparator]]가 있으면 `compare()` 사용
+2. 없으면 원소의 `Comparable` 구현에 따른 `compareTo()` 사용
+3. 비교 결과에 따라 탐색 방향 또는 중복 여부 결정
+#### Comparator를 이용한 커스텀 객체의 TreeSet
+![[Pasted image 20260908180934.png]]
+## 5.2. 시간 복잡도
 
 | 연산 | 시간복잡도 |
 |---|---|
@@ -148,28 +151,33 @@ public class HashSet<E> extends AbstractSet<E> implements Set<E>, Cloneable, jav
 | remove | O(log n) |
 
 ---
-# ConcurrentHashMap 기반 Set
-
+# 6. ConcurrentHashMap 기반 Set
 **정의**: `ConcurrentHashMap`을 기반으로 구현된 **스레드 안전(Thread-safe) Set**으로,  
 여러 스레드가 동시에 접근하여도 동기화 문제 없이 원소를 추가·삭제·조회할 수 있는 Set 구현체
-## 7.1. ConcurrentHashMap 기반 Set
-
-```
-ConcurrentHashMap.newKeySet()
-```
-
-## 7.1. 특징
-- 내부적으로 **ConcurrentHashMap 사용**
-- 멀티스레드 환경에서 **높은 성능 제공**
-
-### 동작 특징
+## 6.1. 특징
+1. 중복 허용 X
+    - `hashCode()`와 `equals()`를 기반으로 중복 판단
+2. 순서 보장 X
+    - 삽입 순서나 정렬 순서를 보장하지 않음
+3. 스레드 안전성 제공
+    - 여러 스레드가 동시에 접근해도 개별 추가·조회·삭제 연산을 안전하게 수행
+4. `null` 저장 불가
+    - `null`을 추가하면 `NullPointerException` 발생
+5. 빠른 탐색 성능
+    - 추가·조회·삭제의 평균 시간복잡도 **O(1)**
+### 6.1.1. 내부 구조
 - Lock을 **더 작은 단위로 분할**
 - 일부 연산은 **lock-free 방식**
 → 멀티스레드 환경에서 **경쟁 감소**
 
+#### Set 생성 메서드
+```java
+Set<String> set = ConcurrentHashMap.newKeySet();
+```
+
 ---
 
-[[Cf) HashSet vs ConcurrentHashMap.newKeySet() - 동시성 환경에서의 Set 선택]]
+[[Cf) ConcurrentHashMap.newKeySet() vs Collections.synchronizedSet - 동시성 환경에서의 Set 선택]]
 ### Cf) HashSet은 순서를 보장할까?
 - 보장하지 않는다
 - 하지만 내부동작방식이 결정론적이기 때문에

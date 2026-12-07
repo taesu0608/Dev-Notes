@@ -466,3 +466,27 @@ nuance [ˈnjuːɑːns] - 뉘앙스
 - ex) She visited her **relatives** during the holiday season.
     
 - cf) **relat**(bring back, refer) + **-ive**(형용사형 접미사) → 관계가 있는 → 상대적인, 관련된 → 명사로는 '친척'
+---
+**play a big role** [pleɪ ə bɪɡ roʊl] - 큰 역할을 하다
+
+ex) Education plays a big role in shaping a person's future.  
+(교육은 사람의 미래를 형성하는 데 큰 역할을 한다.)
+
+cf)
+
+- play: 고대 영어 _plegian_ (움직이다, 활동하다)에서 유래
+- role: 프랑스어 _rôle_ (배우가 맡은 배역)에서 유래
+- play a role = 역할을 수행하다
+- play a big role = 큰 역할을 하다, 중요한 영향을 미치다
+---
+ **Availability** [əˌveɪ.ləˈbɪl.ə.ti] - 가용성, 이용 가능 여부
+
+- ex) Please let me know your availability for next week.
+    - 다음 주 가능한 시간을 알려 주세요.
+- cf)
+    - **avail** (도움이 되다, 유용하다)
+    - **-able** (~할 수 있는)
+    - **-ity** (상태, 성질)
+
+  → 이용할 수 있는 상태 → **가용성, 이용 가능 여부**
+---

@@ -1,8 +1,11 @@
 # 1. Comparable
 ## 1.1. 정의
 ```java
-public interface Comparable<T>{}
+public interface Comparable<T> {  
+	int compareTo(T o);  
+}
 ```
+- `compareTo()` 메서드가 **유일무이한** 추상메서드
 
 ## 1.2. compareTo()
 ```java
@@ -24,8 +27,8 @@ public int compareTo(T o){
 ```
 - 이 경우 **작아야 할 값이 오히려 크다고 잘못 판정**될 수 있음.
 
-# 3. 예시
-## 3.1. Queue에서 Comparable 사용
+# 2. 예시
+## 2.1. Queue에서 Comparable 사용
 ```java
 // 우선순위 큐에 저장할 객체는 필수적으로 Comparable를 구현
 class Student implements Comparable<Student> {
@@ -83,4 +86,4 @@ public static void main(String[] args) {
 	System.out.println(priotityQueue.poll());
 }
 ```
-- compareTo 파라미터의 자료형이 implements Comparable<T>의 T 에서 정해짐
+- `compareTo` 파라미터의 자료형이 implements `Comparable<T>`의 T 에서 정해짐

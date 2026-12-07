@@ -11,7 +11,7 @@
 	- gap은 홀수일 경우 성능이 좋음
 	- thus) gap은 이전 gap의 절반이 짝수 일 경우 + 1을 함
 
-### Cf) 왜 gap은 짝수일 경우 효율이 낮은가.
+### Cf) 왜 gap은 짝수일 경우 효율이 낮은가
 5, 6, 7, 8, 1, 2, 3, 4 를 gap 4 > 2 > 1 순으로 진행
 - gap 4 (result: 1, 2, 3, 4, 5, 6, 7, 8)
 	- 5 ,1 > 1 ,5
@@ -26,11 +26,15 @@
 ![[Pasted image 20260226160105.png]]![[Pasted image 20260226160108.png]]
 
 ## 1.2. 특징
-- 안정 정렬(Stable Sort) X
-- gap sequence에 영향 많이 받음
+- 불안정 정렬(Unstable Sort)
+	- [[안정 정렬 (Stable Sort)]]
+- 성능이 Gap Sequence(증분 수열)의 선택에 크게 영향을 받음
 ### 1.2.1. 장점
 - 먼 원소끼리의 비교 및 교환이 빠름
+- 평균적으로 삽입 정렬보다 높은 성능
 
+### 1.2.2. 단점
+- 불안정 정렬렬
 
 ## 1.3. 시간복잡도
 | 구분           | 시간 복잡도        | 설명                          | 근거                                |
@@ -38,6 +42,51 @@
 | Best case    | $O(n)$        | 이미 정렬된 원소                   | 각 gap 단계에서 이동 발생 없음               |
 | Worst case   | $O(n^2)$      | 역순으로 정렬된 원소                 | 각 단계에서 삽입 정렬이 최대 비용 발생            |
 | Average case | $O(n \log n)$ | 일반적인 입력<br>(Shell sequence) | 전체 단계 수: $\log n$<br>각 단계 비용: $n$ |
+## 1.4. 셸 정렬 구현
+### 1.4.1. Shell Sorting in Java
+- `while` 내 조건
+	- `j >= gap`을 통해 미리 음수가 되기 전의 값을 차단
+	- `list[j - gap] > temp` 오름차순에 위배시 스왑
+```java
+public class ShellSort {  
+    public static void main(String[] args) throws IOException {  
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));  
+        int loop = Integer.parseInt(br.readLine());  
+        int[] arr = new int[loop];  
+        for (int i = 0; i < loop; i++) {  
+            arr[i] = Integer.parseInt(br.readLine());  
+        }  
+  
+        int i;  
+  
+        // 셸 정렬 수행  
+        shell_sort(arr, arr.length);  
+  
+        // 정렬 결과 출력  
+        for(i=0; i<arr.length; i++){  
+            System.out.println(arr[i]);  
+        }  
+    }  
+  
+    private static void shell_sort(int[] list, int n) {  
+        for (int gap = n/2; gap > 0; gap /= 2) {  
+            if(gap%2 == 0){gap+=1;}  
+  
+            for(int i = gap; i < n; i++){  
+                int temp = list[i];  
+                int j = i;  
+  
+                while (j >= gap && list[j - gap] > temp) {  
+                    list[j] = list[j - gap];  
+                    j -= gap;  
+                }  
+  
+                list[j] = temp;  
+            }  
+        }  
+    }  
+}
+```
 
 ---
 ### Cf) Avg 증명
@@ -118,52 +167,9 @@ $$
 
 ![[Pasted image 20260301052940.png]]
 
-### 2.1. Shell sequence  
+## 2.1. Shell sequence  
 - Shell sequence는 Donald L. Shell이 처음 제안한 가장 기본적인 gap 수열이다.  
 - 각 단계마다 gap을 이전 값의 **1/2로 감소**시키는 방식이다.  
 - 일반적으로 다음과 같이 정의된다.  
 $$g_k = \left\lfloor \dfrac{N}{2^k} \right\rfloor$$  
 - gap은 점점 감소하며, 마지막 단계에서 $g_k = 1$ 이 되어 전체 정렬을 완성한다.
-
-# 3. 셸 정렬 구현
-### 3.1.1. Shell Sorting in Java
-```java
-public class ShellSort {  
-    public static void main(String[] args) throws IOException {  
-        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));  
-        int loop = Integer.parseInt(br.readLine());  
-        int[] arr = new int[loop];  
-        for (int i = 0; i < loop; i++) {  
-            arr[i] = Integer.parseInt(br.readLine());  
-        }  
-  
-        int i;  
-  
-        // 셸 정렬 수행  
-        shell_sort(arr, arr.length);  
-  
-        // 정렬 결과 출력  
-        for(i=0; i<arr.length; i++){  
-            System.out.println(arr[i]);  
-        }  
-    }  
-  
-    private static void shell_sort(int[] list, int n) {  
-        for (int gap = n/2; gap > 0; gap /= 2) {  
-            if(gap%2 == 0){gap+=1;}  
-  
-            for(int i = gap; i < n; i++){  
-                int temp = list[i];  
-                int j = i;  
-  
-                while (j >= gap && list[j - gap] > temp) {  
-                    list[j] = list[j - gap];  
-                    j -= gap;  
-                }  
-  
-                list[j] = temp;  
-            }  
-        }  
-    }  
-}
-```

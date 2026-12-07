@@ -1,68 +1,53 @@
 import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
+import { BlogNav, TopicIndex } from "./quartz/components/BlogNavigation"
 
-// components shared across all pages
+const articlesOnly = (slug: string | undefined) =>
+  Boolean(slug && slug !== "index" && slug !== "topics" && slug !== "projects")
+
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
-  header: [],
+  header: [BlogNav, Component.Search(), Component.Darkmode()],
   afterBody: [],
   footer: Component.Footer({
-    links: {
-      GitHub: "https://github.com/jackyzha0/quartz",
-      "Discord Community": "https://discord.gg/cRFFHYye7t",
-    },
+    links: { GitHub: "https://github.com/taesu0608/Dev-Notes" },
   }),
 }
 
-// components for pages that display a single page (e.g. a single note)
 export const defaultContentPageLayout: PageLayout = {
   beforeBody: [
-    Component.ConditionalRender({
-      component: Component.Breadcrumbs(),
-      condition: (page) => page.fileData.slug !== "index",
-    }),
     Component.ArticleTitle(),
-    Component.ContentMeta(),
-    Component.TagList(),
-  ],
-  left: [
-    Component.PageTitle(),
-    Component.MobileOnly(Component.Spacer()),
-    Component.Flex({
-      components: [
-        {
-          Component: Component.Search(),
-          grow: true,
-        },
-        { Component: Component.Darkmode() },
-        { Component: Component.ReaderMode() },
-      ],
+    Component.ConditionalRender({
+      component: Component.ContentMeta(),
+      condition: (page) => articlesOnly(page.fileData.slug),
     }),
-    Component.Explorer(),
-  ],
-  right: [
-    Component.Graph(),
-    Component.DesktopOnly(Component.TableOfContents()),
-    Component.Backlinks(),
-  ],
-}
-
-// components for pages that display lists of pages  (e.g. tags or folders)
-export const defaultListPageLayout: PageLayout = {
-  beforeBody: [Component.Breadcrumbs(), Component.ArticleTitle(), Component.ContentMeta()],
-  left: [
-    Component.PageTitle(),
-    Component.MobileOnly(Component.Spacer()),
-    Component.Flex({
-      components: [
-        {
-          Component: Component.Search(),
-          grow: true,
-        },
-        { Component: Component.Darkmode() },
-      ],
+    Component.ConditionalRender({
+      component: Component.TableOfContents({ layout: "legacy" }),
+      condition: (page) => articlesOnly(page.fileData.slug),
     }),
-    Component.Explorer(),
   ],
+  left: [],
   right: [],
 }
+
+export const defaultListPageLayout: PageLayout = {
+  beforeBody: [Component.Breadcrumbs(), Component.ArticleTitle()],
+  left: [],
+  right: [],
+}
+
+sharedPageComponents.afterBody = [
+  Component.ConditionalRender({
+    component: Component.RecentNotes({
+      title: "최근 글",
+      limit: 8,
+      showTags: false,
+      filter: (page) => articlesOnly(page.slug),
+    }),
+    condition: (page) => page.fileData.slug === "index",
+  }),
+  Component.ConditionalRender({
+    component: TopicIndex,
+    condition: (page) => page.fileData.slug === "topics",
+  }),
+]

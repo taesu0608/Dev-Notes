@@ -32,15 +32,16 @@
 |**`Stack`**|- `Vector` 상속(동기화, **구식/레거시**)  <br>- 메서드명(`push/pop/peek/search`)이 직관적이지만 **권장 X**|레거시 코드 호환, 교육용|
 |**`ConcurrentLinkedDeque`**|- **멀티스레드 환경에서 안전(락-프리)**|병렬 환경에서 스택/덱 필요할 때|
 
-### Q) Java에서 java.util.Stack 대신  import java.util.ArrayDeque를 사용하는 이유
+### Q) Java에서 java.util.Stack 대신  java.util.ArrayDeque를 사용하는 이유
 ##### A) Stack은 [[Vertor]] 기반 
 
 ---
-
 # 2. 특징
+- 후입선출 (LIFO, Last In First Out)
+- Top 기반 접근
+	- 중간 요소 접근 불가능
 
-- Stack은 요소가 음의 개수일 상태를 표기하지 못한다.
-	- depth 변수를 설정하여 상태를 체크
+[[Cf) 연산 스택을 활용한 연산 처리 방식]]
 
 ---
 
@@ -58,20 +59,80 @@
 |`search(Object o)`|`int`|(Stack 전용) **위에서부터 1-based index** 반환, 없으면 -1|-|
 |`clear()`|`void`|전체 비우기|예외 없음|
 
-### Stack 메서드 사용 예시 (권장: Deque / ArrayDeque)
+### Cf) Stack 메서드 사용 예시 (권장: Deque / ArrayDeque)
+```java
+import java.util.ArrayDeque;
+import java.util.Deque;
 
-``` java
+public class StackExampleWithDeque {
+    public static void main(String[] args) {
+        Deque<String> stack = new ArrayDeque<>();
 
-`import java.util.ArrayDeque; import java.util.Deque;  public class StackExampleWithDeque {     public static void main(String[] args) {         Deque<String> stack = new ArrayDeque<>();          // 1. push() - 요소 추가         
-stack.push("A");         
-stack.push("B");         
-stack.push("C");         
-System.out.println("stack: " + stack); // [C, B, A] (top이 앞쪽)          // 2. peek() - top 요소 확인 (제거 X)         System.out.println("peek(): " + stack.peek()); // C          // 3. pop() - top 요소 꺼내기 (제거 O)         System.out.println("pop(): " + stack.pop()); // C         System.out.println("stack (after pop): " + stack); // [B, A]          // 4. size(), isEmpty()         System.out.println("size(): " + stack.size());     // 2         System.out.println("isEmpty(): " + stack.isEmpty()); // false          // 5. clear()         stack.clear();         System.out.println("stack (after clear): " + stack); // []          // 6. pop() vs peek() on empty         System.out.println("peek() on empty: " + stack.peek()); // null         try {             stack.pop(); // 예외 발생         } catch (Exception e) {             System.out.println("pop() on empty: 예외 발생 - " + e);         }     } }`
+        // 1. push() - 요소 추가
+        stack.push("A");
+        stack.push("B");
+        stack.push("C");
+        System.out.println("stack: " + stack); // [C, B, A] (top이 앞쪽)
 
-### (레거시) `java.util.Stack` 사용 예시
+        // 2. peek() - top 요소 확인 (제거 X)
+        System.out.println("peek(): " + stack.peek()); // C
 
-java
+        // 3. pop() - top 요소 꺼내기 (제거 O)
+        System.out.println("pop(): " + stack.pop()); // C
+        System.out.println("stack (after pop): " + stack); // [B, A]
 
-복사편집
+        // 4. size(), isEmpty()
+        System.out.println("size(): " + stack.size());     // 2
+        System.out.println("isEmpty(): " + stack.isEmpty()); // false
 
-`import java.util.Stack;  public class LegacyStackExample {     public static void main(String[] args) {         Stack<Integer> stack = new Stack<>();          stack.push(10);         stack.push(20);         stack.push(30);          System.out.println("stack: " + stack); // [10, 20, 30]          System.out.println("peek(): " + stack.peek()); // 30         System.out.println("pop(): " + stack.pop());   // 30         System.out.println("stack (after pop): " + stack); // [10, 20]          System.out.println("search(10): " + stack.search(10)); // 2 (top에서 1-based)         System.out.println("isEmpty(): " + stack.empty()); // false          stack.clear();         try {             stack.peek(); // EmptyStackException         } catch (Exception e) {             System.out.println("peek() on empty: 예외 발생 - " + e);         }     } }`
+        // 5. clear()
+        stack.clear();
+        System.out.println("stack (after clear): " + stack); // []
+
+        // 6. pop() vs peek() on empty
+        System.out.println("peek() on empty: " + stack.peek()); // null
+
+        try {
+            stack.pop(); // 예외 발생
+        } catch (Exception e) {
+            System.out.println("pop() on empty: 예외 발생 - " + e);
+        }
+    }
+}
+```
+
+### Cf) 레거시 방식 `java.util.Stack`
+```java
+import java.util.Stack;
+
+public class LegacyStackExample {
+    public static void main(String[] args) {
+        Stack<Integer> stack = new Stack<>();
+
+        // 요소 추가
+        stack.push(10);
+        stack.push(20);
+        stack.push(30);
+
+        System.out.println("stack: " + stack); // [10, 20, 30]
+
+        // 조회 및 제거
+        System.out.println("peek(): " + stack.peek()); // 30
+        System.out.println("pop(): " + stack.pop());   // 30
+        System.out.println("stack (after pop): " + stack); // [10, 20]
+
+        // 기타 메서드
+        System.out.println("search(10): " + stack.search(10)); // 2 (top 기준 1-based)
+        System.out.println("isEmpty(): " + stack.empty()); // false
+
+        // 비우기
+        stack.clear();
+
+        try {
+            stack.peek(); // EmptyStackException
+        } catch (Exception e) {
+            System.out.println("peek() on empty: 예외 발생 - " + e);
+        }
+    }
+}
+```

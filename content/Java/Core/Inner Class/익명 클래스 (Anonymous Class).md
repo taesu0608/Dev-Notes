@@ -1,6 +1,6 @@
 - https://inpa.tistory.com/entry/JAVA-%E2%98%95-%EC%9D%B5%EB%AA%85-%ED%81%B4%EB%9E%98%EC%8A%A4Anonymous-Class-%EC%82%AC%EC%9A%A9%EB%B2%95-%EB%A7%88%EC%8A%A4%ED%84%B0%ED%95%98%EA%B8%B0
-# 1. 익명 클래스
-- 익명 클래스는 [[Inner class]](내부 클래스) 일종
+# 1. 익명 클래스 (Anonymous Class)
+- 익명 클래스는 [[내부 클래스 (Inner Class)]](내부 클래스) 일종
 - 일회용 **자식** 클래스
 ### Cf) 일반적인 자식 객체 사용과 익명클래스 차이점
 - 일반적인 자식 객체사용
@@ -8,7 +8,7 @@
 - 익명클래스
 > 클래스 정의와 객체화를 동시에 사용
 
-## 사용예시
+#### 사용예시
 ```java
 // 일반적인 자식 객체 사용
 
@@ -58,7 +58,7 @@ public class Main {
 }
 ```
 
-**익명클래스는 기본생성자조차 생기지 않는다.**
+**익명클래스는 기본생성자 작성불가**
 
 ---
 # 2. 특징
@@ -73,6 +73,7 @@ Parent p = new Child();
 - 익명 클래스 또한 해당 법칙을 따름
 ```java
 Animal animal = new Animal("Dog") {
+	@Override
 	void sound() {
 		System.out.println("Bark");
 	}
@@ -108,12 +109,15 @@ Animal animal = new Animal(){
 ## 2.2. 익명 클래스 선언 위치
 - 일반적인 목적: **자식 객체의 정의부가 필요가 없다.**
 ### 2.2.1. 클래스 필드로 이용
-1.  특정 클래스 내부에서 여러 메서드에서 이용될 때
+1.  필드
+- 익명 클래스 객체를 필드에 저장하여 사용
+- 여러 메서드에서 동일한 익명 클래스 객체를 공유할 때 사용
 ``` java
 class Animal {}
 class Creature {
 	// 필드에 익명자식 객체를 생성하여 이용
 	Animal dog = new Animal() {
+		@Override
 		public String bark() {
 			return "짖는 소리";
 		}
@@ -129,7 +133,8 @@ class Creature {
 }
 ```
 
-2. 지역 변수로서 이용
+2. 메서드 내부에서 이용
+3. - 메서드 내부에서 익명 클래스 객체를 생성하여 일회성으로 사용
 ```java
 class Animal {...}
 
@@ -139,14 +144,13 @@ class Creature {
 		Animal dog = new Animal() {
 			public String bark() {
 				return "짖는 소리";
-			}
-		};
+			}};
 		dog.bark();
 	}
 }
 ```
 
-3. 메서드 Argument로 이용
+3. 메서드 인자 (Argument)로 이용
 ``` java
 class Animal {...}
 
@@ -162,23 +166,39 @@ public class Main {
 		Creature monster = new Creature();
 
 		// 메서드 아큐먼트에 익명 클래스 자체를 입력값으로 할당
-		monster.method(new Animal()) {
+		monster.method(new Animal() {
 			public String bark() {
 				return "짖는 소리";
 			}
-		}
+		});
 	}
 }
 ```
----
-### Cf) 익명클래스 컴파일
-- 내부 클래스를 컴파일 하면 `$`기호가 들어간 클래스명 `.class` 파일을 얻게 된다.
-- Ex) Main.java에서 Animal의 익명 객체를 정의 한다면
-	- `Main.class`, `Animal.class`, `Animal$1.class`
+#### 익명클래스 컴파일 형태
+생성되는 익명 클래스 파일 형식: **외부클래스$1.class**
+``` java
+public class Anonymous {  
+    public static void main(String[] args) {  
+        Object o = new Object() {  
+            void run(){}  
+        };  
+        Object o2 = new Object() {  
+            void run(){}  
+        };  
+        Object o3 = new Object() {  
+            void run(){}  
+        };  
+    }  
+}
+```
+
+![[Pasted image 20260725094241.png]]
 
 ---
 ## 3. 인터페이스 익명 구현 객체
-- ##### 자바의 익명클래스의 진가는 인터페이스를 익명 객체로 선언하여 사용할 때
+익명 구현 객체 (Anonymous Implementation Object)
+- 클래스를 별도 선언을 하지 않고 생성한 클래스의 객체
+##### 익명 클래스는 인터페이스의 구현이 한 번만 필요한 경우 특히 유용하다.
 
 ```java
 //인터페이스
@@ -292,22 +312,20 @@ public class Main{
 		};
 
 		// Arrays.sort(배열, Comparator 익명 구현 객체)
-		Arrays.sort(users, new Comparator<User>()){
+		Arrays.sort(users, new Comparator<User>(){
 			@Override
 			public int compare(User u1, User u2) {
 				return Integer.compare(u1.age, u2.age);
 				// Integer 클래스에 정의된 compare 함수로 두 가격 정수 원시값을 비교
 			}
-		}
+		});
 	}
 }
 ```
 
-## 3.2. 익명 구현 객체 한계점
-
-- 익명 구현 객체의 한계점은 오로지 **하나의 인터페이스만 구현 가능**하다
+### 3.1.1. 익명 구현 객체 한계점
+- 익명 구현 객체의 한계점은 오로지 **하나의 인터페이스만 구현 가능**
 	- 인터페이스의 최대 장점 **다중 상속** 활용불가
 
 ---
-
-### [[람다식 (Lambda Expression)]] 의 익명 객체 축소 과정을 확인하길 바란다.
+### Cf) [[람다식 (Lambda Expression)]] 의 익명 객체 축소 과정
