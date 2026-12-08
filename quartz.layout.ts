@@ -1,9 +1,15 @@
 import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
-import { BlogNav, TopicIndex } from "./quartz/components/BlogNavigation"
+import { BlogNav } from "./quartz/components/BlogNavigation"
 
 const articlesOnly = (slug: string | undefined) =>
-  Boolean(slug && slug !== "index" && slug !== "topics" && slug !== "projects")
+  Boolean(slug && slug !== "index" && slug !== "projects")
+
+const articleExplorer = Component.Explorer({
+  title: "글 탐색",
+  folderClickBehavior: "collapse",
+  filterFn: (node) => node.slugSegment !== "tags" && node.slug !== "projects",
+})
 
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
@@ -26,13 +32,13 @@ export const defaultContentPageLayout: PageLayout = {
       condition: (page) => articlesOnly(page.fileData.slug),
     }),
   ],
-  left: [],
+  left: [articleExplorer],
   right: [],
 }
 
 export const defaultListPageLayout: PageLayout = {
   beforeBody: [Component.Breadcrumbs(), Component.ArticleTitle()],
-  left: [],
+  left: [articleExplorer],
   right: [],
 }
 
@@ -47,9 +53,5 @@ sharedPageComponents.afterBody = [
       filter: (page) => articlesOnly(page.slug),
     }),
     condition: (page) => page.fileData.slug === "index",
-  }),
-  Component.ConditionalRender({
-    component: TopicIndex,
-    condition: (page) => page.fileData.slug === "topics",
   }),
 ]

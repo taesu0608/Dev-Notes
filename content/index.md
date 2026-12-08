@@ -1,5 +1,7 @@
 ---
 title: Dev Notes
+aliases:
+  - topics
 ---
 
 Java와 Spring, 알고리즘, 인프라를 공부하며 동작 원리와 구현 과정에서 내린 판단을 정리합니다.

@@ -90,6 +90,7 @@ function createFileNode(currentSlug: FullSlug, node: FileTrieNode): HTMLLIElemen
 
   if (currentSlug === node.slug) {
     a.classList.add("active")
+    a.setAttribute("aria-current", "page")
   }
 
   return li
@@ -137,8 +138,7 @@ function createFolderNode(
   // if this folder is a prefix of the current path we
   // want to open it anyways
   const simpleFolderPath = simplifySlug(folderPath)
-  const folderIsPrefixOfCurrentSlug =
-    simpleFolderPath === currentSlug.slice(0, simpleFolderPath.length)
+  const folderIsPrefixOfCurrentSlug = currentSlug.startsWith(`${simpleFolderPath}/`)
 
   if (!isCollapsed || folderIsPrefixOfCurrentSlug) {
     folderOuter.classList.add("open")
