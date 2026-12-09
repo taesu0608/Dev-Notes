@@ -17,6 +17,20 @@ html:root {
   margin: 0 auto;
   padding: 0 clamp(1rem, 4vw, 2.25rem);
 
+  @media all and ($desktop) {
+    &:has(> .sidebar.right > .toc) {
+      grid-template-columns: minmax(12rem, 16rem) minmax(0, 48rem) minmax(11rem, 15rem);
+      grid-template-areas:
+        "grid-sidebar-left grid-center grid-sidebar-right"
+        "grid-sidebar-left grid-footer grid-sidebar-right";
+      max-width: 85rem;
+    }
+
+    .page-header details.toc {
+      display: none;
+    }
+  }
+
   @media all and ($mobile) {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto auto;
@@ -27,6 +41,15 @@ html:root {
   }
 
   > .sidebar.left {
+    .explorer-heading {
+      font-size: 1rem;
+      margin: 0;
+
+      @media all and ($mobile) {
+        display: none;
+      }
+    }
+
     @media all and not ($mobile) {
       align-self: start;
       height: 100dvh;
@@ -47,6 +70,19 @@ html:root {
 
   > .sidebar:empty {
     display: none;
+  }
+
+  > .sidebar.right {
+    @media all and ($desktop) {
+      align-self: start;
+      height: 100dvh;
+      padding: 1.35rem 0 1.35rem 1rem;
+      border-inline-start: 1px solid var(--lightgray);
+    }
+
+    @media all and not ($desktop) {
+      display: none;
+    }
   }
 
   .page-header {
@@ -79,6 +115,31 @@ html:root {
       text-decoration: underline;
       text-underline-offset: 0.2em;
     }
+  }
+}
+
+.article-navigation {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem 0 2rem;
+
+  a {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--lightgray);
+    border-radius: 0.5rem;
+    overflow-wrap: anywhere;
+  }
+
+  a[rel="next"] {
+    grid-column: 2;
+    text-align: end;
+  }
+
+  span {
+    display: block;
+    color: var(--darkgray);
+    font-size: 0.875rem;
   }
 }
 

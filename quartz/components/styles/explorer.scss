@@ -21,7 +21,7 @@
       margin: 0;
     }
 
-    .hide-until-loaded ~ .explorer-content {
+    .mobile-explorer[hidden] ~ .explorer-content {
       display: none;
     }
   }
@@ -68,7 +68,7 @@
   }
 
   @media all and ($mobile) {
-    button.mobile-explorer {
+    button.mobile-explorer:not([hidden]) {
       display: flex;
     }
 

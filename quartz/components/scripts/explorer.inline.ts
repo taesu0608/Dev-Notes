@@ -24,10 +24,10 @@ function toggleExplorer(this: HTMLElement) {
   const nearestExplorer = this.closest(".explorer") as HTMLElement
   if (!nearestExplorer) return
   const explorerCollapsed = nearestExplorer.classList.toggle("collapsed")
-  nearestExplorer.setAttribute(
-    "aria-expanded",
-    nearestExplorer.getAttribute("aria-expanded") === "true" ? "false" : "true",
-  )
+  this.setAttribute("aria-expanded", String(!explorerCollapsed))
+  nearestExplorer
+    .querySelector(".explorer-content")
+    ?.setAttribute("aria-expanded", String(!explorerCollapsed))
 
   if (!explorerCollapsed) {
     // Stop <html> from being scrollable when mobile explorer is open
@@ -276,17 +276,15 @@ document.addEventListener("nav", async (e: CustomEventMap["nav"]) => {
   // if mobile hamburger is visible, collapse by default
   for (const explorer of document.getElementsByClassName("explorer")) {
     const mobileExplorer = explorer.querySelector(".mobile-explorer")
-    if (!mobileExplorer) return
+    if (!(mobileExplorer instanceof HTMLButtonElement)) continue
 
+    mobileExplorer.hidden = false
     if (mobileExplorer.checkVisibility()) {
       explorer.classList.add("collapsed")
-      explorer.setAttribute("aria-expanded", "false")
 
       // Allow <html> to be scrollable when mobile explorer is collapsed
       document.documentElement.classList.remove("mobile-no-scroll")
     }
-
-    mobileExplorer.classList.remove("hide-until-loaded")
   }
 })
 
